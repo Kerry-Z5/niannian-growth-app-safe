@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>念念生长 - 正向个人成长记录</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 背景装饰 -->
+    <div class="bg-decoration decoration-1"></div>
+    <div class="bg-decoration decoration-2"></div>
+    <div class="bg-decoration decoration-3"></div>
+    
+    <!-- 花瓣飘落 -->
+    <div class="petals-container" id="petals-container"></div>
+    
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+      <div class="nav-items">
+        <button class="lang-switch" id="lang-switch" onclick="toggleLanguage()">
+          <span id="current-lang">EN</span>
+        </button>
+        <button class="nav-btn" data-page="index">念叨</button>
+        <button class="nav-btn" data-page="rank">排行</button>
+        <button class="nav-btn" data-page="garden">花园</button>
+        <button class="nav-btn" data-page="evening">晚间</button>
+        <button class="nav-btn" data-page="notebook">夸夸</button>
+        <button class="nav-btn" data-page="profile">我的</button>
+      </div>
+    </nav>
+
+    <!-- 页面容器 -->
+    <div class="page-container">
+      <!-- 首页 - 念叨记录 -->
+      <div id="page-index" class="page active">
+        <div class="header">
+          <h1>念念生长</h1>
+          <p>我想要，我得到</p>
+        </div>
+
+        <div class="input-card">
+          <div class="input-row">
+            <input type="text" id="event-name" placeholder="我想......" class="event-input">
+            <button class="voice-btn" onclick="startVoice()">🎤</button>
+          </div>
+          
+          <input type="text" id="purpose" placeholder="行动初心（可选）" class="purpose-input">
+          
+          <div class="tags-section">
+            <span class="tags-label">选择标签</span>
+            <div id="tags-list" class="tags-list">
+              <button class="tag-item active" data-tag="自我提升">自我提升</button>
+              <button class="tag-item" data-tag="健康自律">健康自律</button>
+              <button class="tag-item" data-tag="生活秩序">生活秩序</button>
+              <button class="tag-item" data-tag="治愈滋养">治愈滋养</button>
+              <button class="tag-item" data-tag="微小习惯">微小习惯</button>
+              <button class="tag-item custom-tag-btn" onclick="showCustomTagInput()">+ 添加</button>
+            </div>
+          </div>
+          
+          <!-- 自定义标签输入框 -->
+          <div id="custom-tag-input" style="display: none; margin-top: 15px;">
+            <input type="text" id="new-tag-name" placeholder="输入自定义标签名称" class="purpose-input">
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+              <button class="btn-secondary" onclick="cancelCustomTag()">取消</button>
+              <button class="btn-primary" onclick="addCustomTag()">确定添加</button>
+            </div>
+          </div>
+
+          <button class="submit-btn" onclick="saveEvent()">保存念叨</button>
+        </div>
+
+        <!-- 快捷记录卡片 -->
+        <div class="quick-card">
+          <div class="quick-header">
+            <span class="quick-icon">⚡</span>
+            <span class="quick-title">快速行动</span>
+            <span class="quick-hint">点击一键记录</span>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-item" onclick="quickRecord('早睡早起')">
+              <span class="quick-emoji">🌙</span>
+              <span class="quick-text">早睡早起</span>
+            </button>
+            <button class="quick-item" onclick="quickRecord('阅读30分钟')">
+              <span class="quick-emoji">📚</span>
+              <span class="quick-text">阅读30分钟</span>
+            </button>
+            <button class="quick-item" onclick="quickRecord('运动健身')">
+              <span class="quick-emoji">💪</span>
+              <span class="quick-text">运动健身</span>
+            </button>
+            <button class="quick-item" onclick="quickRecord('冥想放松')">
+              <span class="quick-emoji">🧘</span>
+              <span class="quick-text">冥想放松</span>
+            </button>
+            <button class="quick-item" onclick="quickRecord('学习新技能')">
+              <span class="quick-emoji">📖</span>
+              <span class="quick-text">学习新技能</span>
+            </button>
+            <button class="quick-item" onclick="quickRecord('陪伴家人')">
+              <span class="quick-emoji">👨👩👧👦</span>
+              <span class="quick-text">陪伴家人</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="history-section">
+          <div class="section-header">
+            <span class="section-title">最近念叨</span>
+            <button class="view-all" onclick="switchPage('rank')">查看排行</button>
+          </div>
+          <div id="recent-events" class="events-list">
+            <div class="empty-state">
+              <span>🌱</span>
+              <p>开始记录你的第一件正向小事吧</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 排行页 -->
+      <div id="page-rank" class="page">
+        <div class="header">
+          <h1>执念排行</h1>
+          <p>记录越多次，执念越深</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-item active" data-period="today">今日</button>
+          <button class="tab-item" data-period="week">本周</button>
+          <button class="tab-item" data-period="month">本月</button>
+          <button class="tab-item" data-period="year">年度</button>
+        </div>
+
+        <div id="rank-list" class="rank-list">
+          <div class="empty-state">
+            <span>🌱</span>
+            <p>还没有记录，快去念叨吧</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 花园页 -->
+      <div id="page-garden" class="page garden-page">
+        <div class="header">
+          <h1>我的花园</h1>
+          <p>每一次坚持，都会让花朵绽放</p>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" id="total-nutrients">0</span>
+            <span class="stat-label">总养分</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="bloomed-count">0</span>
+            <span class="stat-label">已开花</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="growing-count">0</span>
+            <span class="stat-label">成长中</span>
+          </div>
+        </div>
+
+        <div class="garden-tip">
+          <span>💡</span>
+          <span>拖拽花园可以查看更多区域</span>
+        </div>
+
+        <div id="garden-container" class="garden-container">
+          <div id="garden-grid" class="garden-grid">
+            <div class="empty-state">
+              <span>🌱</span>
+              <p>花园还是一片空地</p>
+              <button class="empty-btn" onclick="switchPage('index')">开始记录</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 晚间页 -->
+      <div id="page-evening" class="page evening-page">
+        <div class="evening-header">
+          <div class="header-bg"></div>
+          <div class="header-content">
+            <span class="greeting-icon">🌙</span>
+            <div class="greeting-text">
+              <h2 id="evening-greeting">晚上好</h2>
+              <p id="evening-date">--</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="evening-main">
+          <!-- 今日念叨区域 -->
+          <div class="evening-section">
+            <div class="section-header">
+              <span class="section-icon">📝</span>
+              <div class="section-info">
+                <h3 id="evening-title">今日念叨</h3>
+                <p id="evening-subtitle">回顾今天，你做得很棒</p>
+              </div>
+            </div>
+            
+            <div id="top3-list" class="records-list">
+              <div class="empty-state">
+                <span>🌱</span>
+                <p>今天还没有念叨记录</p>
+                <button class="empty-btn" onclick="switchPage('index')">去记录</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 今日数据汇总 -->
+          <div class="evening-section" id="day-summary-section">
+            <div class="section-header">
+              <span class="section-icon">📊</span>
+              <div class="section-info">
+                <h3 id="summary-title">今日小结</h3>
+                <p id="summary-subtitle">今天的成长数据</p>
+              </div>
+            </div>
+            <div class="summary-stats">
+              <div class="summary-item">
+                <span class="summary-value" id="today-count">0</span>
+                <span class="summary-label">记录次数</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-value" id="today-checkins">0</span>
+                <span class="summary-label">打卡次数</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-value" id="today-nutrients">0</span>
+                <span class="summary-label">获得养分</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 明日期待区域 -->
+          <div class="evening-section" id="intention-section">
+            <div class="section-header">
+              <span class="section-icon">✨</span>
+              <div class="section-info">
+                <h3 id="intention-title">明日期待</h3>
+                <p id="intention-subtitle">为明天种下一颗期待的种子</p>
+              </div>
+            </div>
+            <div class="intention-input-wrapper">
+              <input type="text" id="intention-input" placeholder="明天我想要……" class="intention-input">
+              <button class="intention-save-btn" onclick="saveIntention()">
+                <span>🌱</span>
+                <span id="intention-btn-text">种下期待</span>
+              </button>
+            </div>
+            <div id="intention-list" class="intention-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 夸夸笔记本 -->
+      <div id="page-notebook" class="page notebook-page">
+        <!-- 激励头部 -->
+        <div class="notebook-header">
+          <div class="header-glow"></div>
+          <div class="header-content">
+            <div class="sparkle-icon">✨</div>
+            <h1 id="notebook-title">夸夸笔记本</h1>
+            <p id="notebook-subtitle">记录每一个闪闪发光的瞬间</p>
+          </div>
+          <div class="encourage-badge">
+            <span id="encourage-text">💪 今天也很棒</span>
+          </div>
+        </div>
+
+        <!-- 时间标签 -->
+        <div class="notebook-tabs">
+          <button class="notebook-tab active" data-period="today">
+            <span class="tab-icon">🌞</span>
+            <span class="tab-text" id="tab-today">今日</span>
+          </button>
+          <button class="notebook-tab" data-period="week">
+            <span class="tab-icon">📅</span>
+            <span class="tab-text" id="tab-week">本周</span>
+          </button>
+          <button class="notebook-tab" data-period="month">
+            <span class="tab-icon">🌙</span>
+            <span class="tab-text" id="tab-month">本月</span>
+          </button>
+          <button class="notebook-tab" data-period="year">
+            <span class="tab-icon">⭐</span>
+            <span class="tab-text" id="tab-year">年度</span>
+          </button>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="guide-card" id="guide-card">
+          <div class="guide-header" onclick="toggleGuide()">
+            <span class="guide-icon">💡</span>
+            <span class="guide-title" id="guide-title">使用指南</span>
+            <span class="guide-toggle" id="guide-toggle">▼</span>
+          </div>
+          <div class="guide-content" id="guide-content">
+            <div class="guide-item">
+              <span class="guide-step">1️⃣</span>
+              <span id="guide-step1">选择夸奖来源和心情标签</span>
+            </div>
+            <div class="guide-item">
+              <span class="guide-step">2️⃣</span>
+              <span id="guide-step2">写下让你骄傲的事情</span>
+            </div>
+            <div class="guide-item">
+              <span class="guide-step">3️⃣</span>
+              <span id="guide-step3">点击记录夸夸保存</span>
+            </div>
+            <div class="guide-tip" id="guide-tip">💫 记录30条以上可解锁天赋分析</div>
+          </div>
+        </div>
+
+        <!-- 输入区域 -->
+        <div class="compliment-card">
+          <div class="card-shine"></div>
+
+          <!-- 来源选择 -->
+          <div class="source-section">
+            <span class="source-label" id="source-label">夸奖来源</span>
+            <div class="source-buttons">
+              <button class="source-btn active" data-source="self" onclick="selectSource('self')">
+                <span class="source-icon">💪</span>
+                <span class="source-text" id="source-self">自我肯定</span>
+              </button>
+              <button class="source-btn" data-source="others" onclick="selectSource('others')">
+                <span class="source-icon">👋</span>
+                <span class="source-text" id="source-others">他人夸奖</span>
+              </button>
+              <button class="source-btn" data-source="special" onclick="selectSource('special')">
+                <span class="source-icon">🌟</span>
+                <span class="source-text" id="source-special">特别时刻</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 输入区域 -->
+          <div class="compliment-input-wrapper">
+            <div class="input-icon">💝</div>
+            <input type="text" id="new-compliment" placeholder="今天我很棒的瞬间是……" class="compliment-input">
+          </div>
+
+          <!-- 心情标签 -->
+          <div class="mood-section">
+            <span class="mood-label" id="mood-label">选择心情标签</span>
+            <div class="mood-tags-bar">
+              <button class="mood-tag active" data-mood="小事高光" onclick="selectMood('小事高光')">
+                <span>🌟</span>
+                <span id="mood-1">小事高光</span>
+              </button>
+              <button class="mood-tag" data-mood="情绪自洽" onclick="selectMood('情绪自洽')">
+                <span>🧘</span>
+                <span id="mood-2">情绪自洽</span>
+              </button>
+              <button class="mood-tag" data-mood="成长突破" onclick="selectMood('成长突破')">
+                <span>🚀</span>
+                <span id="mood-3">成长突破</span>
+              </button>
+              <button class="mood-tag" data-mood="自律完成" onclick="selectMood('自律完成')">
+                <span>✅</span>
+                <span id="mood-4">自律完成</span>
+              </button>
+              <button class="mood-tag" data-mood="爱己时刻" onclick="selectMood('爱己时刻')">
+                <span>❤️</span>
+                <span id="mood-5">爱己时刻</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="compliment-submit-btn" onclick="submitNotebookCompliment()">
+            <span>✨</span>
+            <span id="submit-btn-text">记录夸夸</span>
+          </button>
+        </div>
+
+        <!-- 时段统计 -->
+        <div class="period-stats" id="period-stats">
+          <div class="stats-header">
+            <span class="period-icon" id="period-icon">🌞</span>
+            <span class="period-name" id="period-name">今日数据</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="period-records">0</span>
+              <span class="stat-label" id="period-records-label">记录数</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="period-energy">0</span>
+              <span class="stat-label" id="period-energy-label">能量值</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="period-top-mood">--</span>
+              <span class="stat-label" id="period-mood-label">热门心情</span>
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- 夸夸列表 -->
+        <div class="compliments-section">
+          <div class="section-header">
+            <span class="section-icon">📖</span>
+            <span class="section-title" id="compliments-title">我的夸夸记录</span>
+          </div>
+          <div id="compliments-list" class="compliments-list">
+            <div class="empty-state empty-compliment">
+              <div class="empty-icon">💫</div>
+              <p id="empty-main">还没有夸夸记录</p>
+              <p class="empty-hint" id="empty-hint">写下今天让你骄傲的小事吧</p>
+            </div>
+          </div>
+          
+          <!-- 分页 -->
+          <div id="notebook-pagination" class="pagination-container"></div>
+        </div>
+
+        <!-- 天赋发现入口 -->
+        <div class="talent-section" id="talent-section" style="display: none;">
+          <div class="talent-card" onclick="showTalentAnalysis()">
+            <div class="talent-icon">🔮</div>
+            <div class="talent-info">
+              <h3 id="talent-title">发现你的天赋</h3>
+              <p id="talent-desc">记录了足够的夸夸，来看看你的天赋在哪里吧！</p>
+            </div>
+            <div class="talent-arrow">→</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 我的页面 -->
+      <div id="page-profile" class="page">
+        <div class="header profile-header">
+          <div class="avatar-section">
+            <div class="avatar">🌱</div>
+            <div class="user-info">
+              <div class="username-row">
+                <span id="profile-username" class="username">小花匠</span>
+                <button class="edit-nickname-btn" onclick="editNickname()">✏️</button>
+              </div>
+              <span class="user-desc">坚持第 <span id="growth-days">0</span> 天</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 修改昵称弹窗 -->
+        <div id="nickname-modal" class="modal-overlay" style="display: none;">
+          <div class="modal-content">
+            <h3>设置昵称</h3>
+            <input type="text" id="nickname-input" placeholder="输入你的昵称" class="purpose-input">
+            <div class="modal-actions">
+              <button class="btn-secondary" onclick="closeNicknameModal()">取消</button>
+              <button class="btn-primary" onclick="saveNickname()">确定</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-card">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="total-count">0</span>
+              <span class="stat-label">念叨次数</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="total-minutes">0</span>
+              <span class="stat-label">行动时长(分)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="total-checkins">0</span>
+              <span class="stat-label">打卡次数</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="total-bloomed">0</span>
+              <span class="stat-label">开花数量</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <span class="section-title">🏆 我的成就</span>
+          </div>
+          <div id="achievements-grid" class="achievements-grid">
+            <div class="achievement-item locked">
+              <span class="achievement-icon">🌱</span>
+              <span class="achievement-name">初出茅庐</span>
+              <span class="achievement-desc">完成第一次念叨</span>
+            </div>
+            <div class="achievement-item locked">
+              <span class="achievement-icon">🌿</span>
+              <span class="achievement-name">坚持7天</span>
+              <span class="achievement-desc">连续记录7天</span>
+            </div>
+            <div class="achievement-item locked">
+              <span class="achievement-icon">🌸</span>
+              <span class="achievement-name">百花齐放</span>
+              <span class="achievement-desc">拥有10朵盛开的花</span>
+            </div>
+            <div class="achievement-item locked">
+              <span class="achievement-icon">💎</span>
+              <span class="achievement-name">养分达人</span>
+              <span class="achievement-desc">累计获得500养分</span>
+            </div>
+            <div class="achievement-item locked">
+              <span class="achievement-icon">🔥</span>
+              <span class="achievement-name">打卡狂人</span>
+              <span class="achievement-desc">累计打卡50次</span>
+            </div>
+            <div class="achievement-item locked">
+              <span class="achievement-icon">🌟</span>
+              <span class="achievement-name">年度之星</span>
+              <span class="achievement-desc">年度念叨Top1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <span class="section-title">花种图鉴</span>
+          </div>
+          <div class="flowers-grid">
+            <div class="flower-item"><span>🌻</span><span>向日葵</span></div>
+            <div class="flower-item"><span>🌼</span><span>雏菊</span></div>
+            <div class="flower-item"><span>🌸</span><span>茉莉</span></div>
+            <div class="flower-item"><span>🌷</span><span>郁金香</span></div>
+            <div class="flower-item"><span>🌿</span><span>薄荷</span></div>
+          </div>
+        </div>
+
+        <div class="menu-list">
+          <button class="menu-item" onclick="exportData()">
+            <span>📊</span>
+            <span>数据导出</span>
+            <span>→</span>
+          </button>
+          <button class="menu-item" onclick="privacySetting()">
+            <span>🔒</span>
+            <span>隐私设置</span>
+            <span>→</span>
+          </button>
+          <button class="menu-item" onclick="about()">
+            <span>ℹ️</span>
+            <span>关于我们</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="footer">
+          <p>用心记录，慢慢生长 🌱</p>
+        </div>
+      </div>
+
+      <!-- 花朵详情弹窗 -->
+      <div id="detail-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button class="close-btn" onclick="closeDetail()">×</button>
+            <h2>成长详情</h2>
+          </div>
+          <div id="detail-body" class="modal-body">
+            <div class="flower-main">
+              <div class="flower-wrapper"><span id="detail-flower">🌱</span></div>
+              <span id="detail-flower-name" class="flower-name-big">花名</span>
+              <div class="growth-stage">
+                <span id="detail-stage" class="stage-name">种子</span>
+                <span class="stage-divider">·</span>
+                <span id="detail-nutrients" class="stage-nutrients">0 养分</span>
+              </div>
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar-large">
+                <div id="detail-progress" class="progress-fill-large"></div>
+              </div>
+              <div class="progress-labels">
+                <span>种子</span>
+                <span>发芽</span>
+                <span>长叶</span>
+                <span>花苞</span>
+                <span>盛开</span>
+                <span>繁茂</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-header">
+                <span id="detail-name" class="info-title">事件名称</span>
+                <span id="detail-tag" class="info-tag">标签</span>
+              </div>
+              <div id="detail-purpose" class="info-purpose" style="display: none;">
+                <span class="purpose-label">行动初心</span>
+                <span class="purpose-text"></span>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <span id="detail-count" class="stat-num">0</span>
+                  <span class="stat-name">念叨次数</span>
+                </div>
+                <div class="stat-box">
+                  <span id="detail-minutes" class="stat-num">0</span>
+                  <span class="stat-name">累计时长(分)</span>
+                </div>
+                <div class="stat-box">
+                  <span id="detail-checkins" class="stat-num">0</span>
+                  <span class="stat-name">打卡次数</span>
+                </div>
+                <div class="stat-box">
+                  <span id="detail-total-nutrients" class="stat-num">0</span>
+                  <span class="stat-name">总养分</span>
+                </div>
+              </div>
+            </div>
+            <div class="checkin-card">
+              <h3>今日行动</h3>
+              <div class="input-group">
+                <div class="input-item">
+                  <span>行动时长（分钟）</span>
+                  <input type="number" id="checkin-minutes" placeholder="0">
+                </div>
+                <div class="input-item">
+                  <span>打卡次数</span>
+                  <input type="number" id="checkin-count" placeholder="0">
+                </div>
+              </div>
+              <div id="nutrient-preview" class="nutrient-preview"></div>
+              <button class="submit-btn" onclick="submitCheckin()">提交行动</button>
+            </div>
+            <div id="detail-records" class="history-card">
+              <h3>历史记录</h3>
+              <div id="records-list" class="records-list">
+                <div class="empty-card"><p>还没有行动记录</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
